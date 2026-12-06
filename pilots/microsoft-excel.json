@@ -3,6 +3,10 @@
   "id": "microsoft-excel",
   "name": "Excel",
   "revision": 1,
+  "requires": {
+    "runtime": 1796564186,
+    "appBuild": 259
+  },
   "listed": true,
   "match": [
     {
