@@ -12,10 +12,26 @@ if [ -z "${HARBOR_CLI:-}" ]; then
 fi
 status=0
 for f in pilots/*.json; do
-  "$HARBOR_CLI" pilot check "$f" || status=1
-  # A pilot's file is named after its id, so two files can't carry the same pilot.
+  # A pilot's file is named after its id, so two files can't carry the same pilot. The one exception is
+  # pilots/<id>.older.json: the same pilot without the keys that Harbors already released don't know. They
+  # refuse a pilot with such a key, and take the first entry under an id that they can read; the list is in
+  # the order of the file names, so the copy follows the pilot.
   id=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$f") || status=1
-  [ "pilots/$id.json" = "$f" ] || { echo "check: $f carries the id \"$id\"; name it pilots/$id.json" >&2; status=1; }
+  case "$f" in
+    "pilots/$id.json") "$HARBOR_CLI" pilot check "$f" || status=1 ;;
+    "pilots/$id.older.json")
+      # harbor-cli holds a pilot's file to the name <id>.json, so the copy is checked under that name.
+      d=$(mktemp -d); cp "$f" "$d/$id.json"; "$HARBOR_CLI" pilot check "$d/$id.json" || status=1; rm -r "$d"
+      python3 -I - "pilots/$id.json" "$f" <<'PY' || { echo "check: $f is not pilots/$id.json with keys left out" >&2; status=1; }
+import json, sys
+def within(old, new):
+    if isinstance(old, dict) and isinstance(new, dict): return all(k in new and within(v, new[k]) for k, v in old.items())
+    return old == new
+sys.exit(0 if within(json.load(open(sys.argv[2])), json.load(open(sys.argv[1]))) else 1)
+PY
+      ;;
+    *) echo "check: $f carries the id \"$id\"; name it pilots/$id.json" >&2; status=1 ;;
+  esac
 done
 [ $status -eq 0 ] || exit 1
 mkdir -p build
@@ -23,4 +39,4 @@ python3 -I - pilots/*.json > build/pilots.json <<'PY'
 import json, sys, time
 print(json.dumps({"sequence": int(time.time()), "pilots": [json.load(open(f)) for f in sorted(sys.argv[1:])]}, indent=1))
 PY
-echo "check: build/pilots.json ($(ls pilots/*.json | wc -l | tr -d ' ') pilots)"
+echo "check: build/pilots.json ($(ls pilots/*.json | wc -l | tr -d ' ') entries)"

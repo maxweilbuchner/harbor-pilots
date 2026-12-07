@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "microsoft-excel",
+  "name": "Excel",
+  "revision": 1,
+  "requires": {
+    "runtime": 1796564186,
+    "appBuild": 259
+  },
+  "listed": true,
+  "match": [
+    {
+      "originalFilename": "OfficeSetup.exe",
+      "companyName": "Microsoft Corporation"
+    }
+  ],
+  "matchNote": "Harbor sets up Excel from Microsoft 365 with Microsoft's own installer (about 4 GB). Excel needs a Microsoft 365 subscription: sign in with your Microsoft account when it asks.",
+  "components": [
+    "vcrun2022",
+    "msxml6"
+  ],
+  "overrides": {
+    "riched20": "native,builtin"
+  },
+  "files": [
+    {
+      "path": "odt/excel.xml",
+      "text": "<Configuration>\n  <Add OfficeClientEdition=\"64\" Channel=\"Current\">\n    <Product ID=\"O365HomePremRetail\">\n      <Language ID=\"en-us\" />\n      <ExcludeApp ID=\"Access\" />\n      <ExcludeApp ID=\"Groove\" />\n      <ExcludeApp ID=\"Lync\" />\n      <ExcludeApp ID=\"OneDrive\" />\n      <ExcludeApp ID=\"OneNote\" />\n      <ExcludeApp ID=\"Outlook\" />\n      <ExcludeApp ID=\"OutlookForWindows\" />\n      <ExcludeApp ID=\"PowerPoint\" />\n      <ExcludeApp ID=\"Publisher\" />\n      <ExcludeApp ID=\"Teams\" />\n      <ExcludeApp ID=\"Word\" />\n    </Product>\n  </Add>\n  <Updates Enabled=\"FALSE\" />\n  <Display Level=\"None\" />\n  <Logging Level=\"Standard\" Path=\"C:\\odt\\logs\" />\n</Configuration>\n"
+    }
+  ],
+  "installer": {
+    "download": {
+      "url": "https://download.microsoft.com/download/6c1eeb25-cf8b-41d9-8d0d-cc1dbc032140/officedeploymenttool_20527-20150.exe",
+      "sha256": "28bc762075c758b5ef841fe94487565168deeed59f78ded5d5dfdfb08a9e827a",
+      "size": 3308152,
+      "saveAs": "odt/officedeploymenttool.exe"
+    },
+    "run": [
+      [
+        "{installer}",
+        "/extract:C:\\odt",
+        "/quiet"
+      ],
+      [
+        "C:\\odt\\setup.exe",
+        "/configure",
+        "C:\\odt\\excel.xml"
+      ]
+    ],
+    "staysRunning": true
+  },
+  "programs": {
+    "main": [
+      "Program Files/Microsoft Office/root/Office16/EXCEL.EXE"
+    ]
+  },
+  "verify": [
+    {
+      "file": "Program Files/Microsoft Office/root/Office16/EXCEL.EXE"
+    }
+  ]
+}

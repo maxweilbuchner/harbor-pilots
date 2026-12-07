@@ -47,7 +47,9 @@
         "C:\\odt\\excel.xml"
       ]
     ],
-    "staysRunning": true
+    "staysRunning": true,
+    "size": 4300000000,
+    "minutes": 40
   },
   "programs": {
     "main": [

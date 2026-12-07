@@ -15,13 +15,16 @@ the key it was built with.
 - `pilots/<id>.json`: one pilot each, in format 1. The format and its rules are described in Harbor's
   [`docs/ARCHITECTURE.md`](https://github.com/maxweilbuchner/harbor/blob/main/docs/ARCHITECTURE.md) under
   "Pilots".
+- `pilots/<id>.older.json`: the same pilot without the keys that Harbors already released don't know. Such a
+  Harbor refuses a pilot with a key it doesn't know and takes the next entry under the same id, so a pilot
+  that gains a new key keeps this copy until those Harbors are gone.
 - `scripts/check.sh`: validates every pilot with Harbor's own decoder and assembles `build/pilots.json`.
 - `scripts/publish.sh`: the owner's step. Signs the list and uploads both files to the release `feed`.
 
 ## Changing a pilot
 
-Raise the pilot's `revision` with every change to it: Harbor brings environments set up by an older revision to
-the new one. Then run the check:
+Raise the pilot's `revision` with every change to what it sets up: Harbor brings environments set up by an older
+revision to the new one. Then run the check:
 
 ```sh
 scripts/check.sh            # needs a Harbor checkout beside this one (../harbor), or HARBOR_CLI=<path to harbor-cli>
