@@ -2,7 +2,7 @@
   "format": 1,
   "id": "microsoft-excel",
   "name": "Excel",
-  "revision": 1,
+  "revision": 2,
   "requires": {
     "runtime": 1796564186,
     "appBuild": 259
@@ -22,6 +22,14 @@
   "overrides": {
     "riched20": "native,builtin"
   },
+  "registry": [
+    {
+      "key": "HKCU\\Software\\Microsoft\\Office\\16.0\\Common\\Graphics",
+      "name": "DisableHardwareAcceleration",
+      "type": "dword",
+      "value": 1
+    }
+  ],
   "files": [
     {
       "path": "odt/excel.xml",
