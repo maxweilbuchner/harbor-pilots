@@ -27,7 +27,9 @@ import json, sys
 def within(old, new):
     if isinstance(old, dict) and isinstance(new, dict): return all(k in new and within(v, new[k]) for k, v in old.items())
     return old == new
-sys.exit(0 if within(json.load(open(sys.argv[2])), json.load(open(sys.argv[1]))) else 1)
+old, new = json.load(open(sys.argv[2])), json.load(open(sys.argv[1]))
+# The copy's revision may stay behind: a Harbor that can't apply what a revision added must not record it.
+sys.exit(0 if old.pop("revision") <= new["revision"] and within(old, new) else 1)
 PY
       ;;
     *) echo "check: $f carries the id \"$id\"; name it pilots/$id.json" >&2; status=1 ;;

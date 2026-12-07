@@ -2,7 +2,7 @@
   "format": 1,
   "id": "microsoft-excel",
   "name": "Excel",
-  "revision": 2,
+  "revision": 3,
   "requires": {
     "runtime": 1796564186,
     "appBuild": 259
@@ -15,6 +15,7 @@
     }
   ],
   "matchNote": "Harbor sets up Excel from Microsoft 365 with Microsoft's own installer (about 4 GB). Excel needs a Microsoft 365 subscription: sign in with your Microsoft account when it asks.",
+  "dpi": 168,
   "components": [
     "vcrun2022",
     "msxml6"
